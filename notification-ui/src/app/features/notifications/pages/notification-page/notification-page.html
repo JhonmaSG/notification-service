@@ -1,0 +1,69 @@
+<h1>Notification Center</h1>
+
+<form
+  [formGroup]="notificationForm"
+  (ngSubmit)="onSubmit()">
+
+  <div>
+
+    <label>Tipo</label>
+
+    <select formControlName="type">
+
+      <option value="EMAIL">EMAIL</option>
+
+      <option value="SMS">SMS</option>
+
+      <option value="PUSH">PUSH</option>
+
+    </select>
+
+  </div>
+
+  <br>
+
+  <div>
+
+    <label>Destinatario</label>
+
+    <input
+      type="text"
+      formControlName="recipient">
+
+  </div>
+
+  <br>
+
+  <div>
+
+    <label>Asunto</label>
+
+    <input
+      type="text"
+      formControlName="subject">
+
+  </div>
+
+  <br>
+
+  <div>
+
+    <label>Mensaje</label>
+
+    <textarea
+      rows="5"
+      formControlName="message">
+    </textarea>
+
+  </div>
+
+  <br>
+
+  <button
+    type="submit">
+
+    Crear notificación
+
+  </button>
+
+</form>
