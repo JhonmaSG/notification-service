@@ -2,9 +2,9 @@ package com.jhonsg.notificationservice.application.command;
 
 import com.jhonsg.notificationservice.domain.model.NotificationType;
 
-public record CreatedNotificationCommand(
+public record CreateNotificationCommand(
         NotificationType type,
-        String to,
+        String recipient,
         String subject,
         String message
 ) {

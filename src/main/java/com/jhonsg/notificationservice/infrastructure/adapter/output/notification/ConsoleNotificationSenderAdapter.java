@@ -17,7 +17,7 @@ public class ConsoleNotificationSenderAdapter implements NotificationSenderPort 
                 ========================
                 """.formatted(
                 notification.getType(),
-                notification.getTo(),
+                notification.getRecipient(),
                 notification.getSubject(),
                 notification.getMessage()
         ));
