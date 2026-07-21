@@ -1,0 +1,39 @@
+# Compilados y binarios
+target/
+*.class
+
+# Logs
+logs/
+*.log
+
+# Maven Wrapper
+.mvn/wrapper/maven-wrapper.jar
+
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# Variables de entorno
+.env
+.env.*
+
+# Reportes generados
+coverage/
+jacoco.exec
+/site/
+
+# Sonar
+.scannerwork/
+
+# Docker
+docker-data/
+
+# Archivos temporales
+*.tmp
+*.swp
+*.bak
