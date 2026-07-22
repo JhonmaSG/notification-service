@@ -1,10 +1,12 @@
 package com.jhonsg.notificationservice.infrastructure.config;
 
+import com.jhonsg.notificationservice.application.port.input.ListNotificationsUseCase;
 import com.jhonsg.notificationservice.application.port.output.NotificationPersistencePort;
 import com.jhonsg.notificationservice.application.port.output.NotificationSenderPort;
-import com.jhonsg.notificationservice.application.usecase.CreateNotificationUseCase;
+import com.jhonsg.notificationservice.application.port.input.CreateNotificationUseCase;
+import com.jhonsg.notificationservice.application.service.CreateNotificationsService;
+import com.jhonsg.notificationservice.application.service.ListNotificationsService;
 import com.jhonsg.notificationservice.infrastructure.adapter.output.notification.ConsoleNotificationSenderAdapter;
-import com.jhonsg.notificationservice.infrastructure.adapter.output.persistence.InMemoryNotificationPersistenceAdapter;
 import com.jhonsg.notificationservice.infrastructure.adapter.output.persistence.JpaNotificationPersistenceAdapter;
 import com.jhonsg.notificationservice.infrastructure.adapter.output.persistence.mapper.NotificationPersistenceMapper;
 import com.jhonsg.notificationservice.infrastructure.adapter.output.persistence.repository.NotificationJpaRepository;
@@ -24,7 +26,7 @@ public class BeanConfiguration {
             NotificationPersistencePort persistencePort,
             NotificationSenderPort senderPort
     ) {
-        return new CreateNotificationUseCase(
+        return new CreateNotificationsService(
                 persistencePort,
                 senderPort
         );
@@ -41,5 +43,12 @@ public class BeanConfiguration {
             NotificationPersistenceMapper mapper
     ) {
         return new JpaNotificationPersistenceAdapter(repository, mapper);
+    }
+
+    @Bean
+    public ListNotificationsUseCase listNotificationsUseCase(
+            NotificationPersistencePort notificationPersistencePort
+    ) {
+        return new ListNotificationsService(notificationPersistencePort);
     }
 }

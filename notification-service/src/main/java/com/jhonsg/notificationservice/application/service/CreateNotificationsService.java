@@ -1,16 +1,17 @@
-package com.jhonsg.notificationservice.application.usecase;
+package com.jhonsg.notificationservice.application.service;
 
 import com.jhonsg.notificationservice.application.command.CreateNotificationCommand;
+import com.jhonsg.notificationservice.application.port.input.CreateNotificationUseCase;
 import com.jhonsg.notificationservice.application.port.output.NotificationPersistencePort;
 import com.jhonsg.notificationservice.application.port.output.NotificationSenderPort;
 import com.jhonsg.notificationservice.domain.model.Notification;
 
-public class CreateNotificationUseCase {
+public class CreateNotificationsService implements CreateNotificationUseCase {
 
     private final NotificationPersistencePort notificationPersistencePort;
     private final NotificationSenderPort notificationSenderPort;
 
-    public CreateNotificationUseCase(
+    public CreateNotificationsService(
             NotificationPersistencePort notificationPersistencePort,
             NotificationSenderPort notificationSenderPort) {
         this.notificationPersistencePort = notificationPersistencePort;

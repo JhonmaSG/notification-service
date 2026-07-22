@@ -1,13 +1,14 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {
   FormBuilder,
   ReactiveFormsModule,
   FormGroup,
   Validators
 } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 import { NotificationService } from '../../services/notification.service';
-import { CommonModule } from '@angular/common';
+import { Notification } from '../../models/notification.model';
 
 @Component({
   selector: 'app-notification-page',
@@ -16,45 +17,52 @@ import { CommonModule } from '@angular/common';
   templateUrl: './notification-page.html',
   styleUrl: './notification-page.css'
 })
-export class NotificationPage {
+export class NotificationPage implements OnInit {
 
   notificationForm: FormGroup;
+  notifications: Notification[] = [];
 
   constructor(
-  private fb: FormBuilder,
-  private notificationService: NotificationService
-) {
+    private fb: FormBuilder,
+    private notificationService: NotificationService
+  ) {
 
-  this.notificationForm = this.fb.group({
-    type: ['EMAIL', Validators.required],
-    recipient: ['', Validators.required],
-    subject: ['', Validators.required],
-    message: ['', Validators.required]
-  });
+    this.notificationForm = this.fb.group({
+      type: ['EMAIL', Validators.required],
+      recipient: ['', Validators.required],
+      subject: ['', Validators.required],
+      message: ['', Validators.required]
+    });
 
-}
+  }
+
+  ngOnInit(): void {
+
+    this.loadNotifications();
+
+  }
 
   onSubmit(): void {
 
-  if (this.notificationForm.invalid) {
-    return;
-  }
+    if (this.notificationForm.invalid) {
+      return;
+    }
 
-  this.notificationService
+    this.notificationService
       .create(this.notificationForm.getRawValue())
       .subscribe({
 
-        next: response => {
+        next: () => {
 
           console.log('Creado correctamente');
-
-          console.log(response);
 
           alert('Notificación creada');
 
           this.notificationForm.reset({
             type: 'EMAIL'
           });
+
+          this.loadNotifications();
 
         },
 
@@ -68,6 +76,24 @@ export class NotificationPage {
 
       });
 
-}
+  }
+
+  loadNotifications(): void {
+
+  this.notificationService
+    .getAll()
+    .subscribe({
+
+      next: response => {
+
+        this.notifications = response;
+
+      },
+
+      error: error => console.error(error)
+
+    });
+
+  }
 
 }

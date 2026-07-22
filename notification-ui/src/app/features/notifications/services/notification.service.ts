@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 
 import { environment } from '../../../../environments/environment';
 
-import { CreateNotificationRequest } from '../models/create-notification-request.model';
+import { CreateNotificationRequest } from '../dto/create-notification-request.dto';
 import { Notification } from '../models/notification.model';
 
 @Injectable({
@@ -18,6 +18,10 @@ export class NotificationService {
 
   create(request: CreateNotificationRequest): Observable<Notification> {
     return this.http.post<Notification>(this.api, request);
+  }
+
+  getAll(): Observable<Notification[]> {
+    return this.http.get<Notification[]>(this.api);
   }
 
 }

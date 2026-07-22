@@ -1,7 +1,7 @@
 export interface CreateNotificationRequest {
     type: string;
 
-    recipiant: string;
+    recipient: string;
 
     subject: string;
 

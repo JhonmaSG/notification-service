@@ -6,6 +6,8 @@ import com.jhonsg.notificationservice.infrastructure.adapter.output.persistence.
 import com.jhonsg.notificationservice.infrastructure.adapter.output.persistence.mapper.NotificationPersistenceMapper;
 import com.jhonsg.notificationservice.infrastructure.adapter.output.persistence.repository.NotificationJpaRepository;
 
+import java.util.List;
+
 public class JpaNotificationPersistenceAdapter
         implements NotificationPersistencePort {
 
@@ -28,5 +30,14 @@ public class JpaNotificationPersistenceAdapter
         NotificationEntity savedEntity = repository.save(entity);
 
         return mapper.toDomain(savedEntity);
+    }
+
+    @Override
+    public List<Notification> findAll() {
+
+        return repository.findAll()
+                .stream()
+                .map(mapper::toDomain)
+                .toList();
     }
 }
