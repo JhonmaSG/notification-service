@@ -1,0 +1,45 @@
+.badge{
+
+    display:inline-block;
+
+    padding:6px 12px;
+
+    border-radius:999px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+
+.pending{
+
+    background:#fff4cc;
+
+    color:#8a6d00;
+
+}
+
+.sent{
+
+    background:#d8f5dc;
+
+    color:#1b5e20;
+
+}
+
+.failed{
+
+    background:#ffd9d9;
+
+    color:#b71c1c;
+
+}
+
+.unknown{
+
+    background:#eeeeee;
+
+    color:#555555;
+
+}

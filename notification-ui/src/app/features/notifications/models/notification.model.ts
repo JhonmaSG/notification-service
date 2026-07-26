@@ -9,9 +9,9 @@ export interface Notification {
 
     message: string;
 
-    status: string;
+    status?: string;
 
-    createdAt: string;
+    createdAt?: string;
 
     updatedAt: string;
 }   

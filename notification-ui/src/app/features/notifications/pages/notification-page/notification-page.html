@@ -1,12 +1,38 @@
 <h1>Notification Center</h1>
 
+<h2>Dashboard</h2>
+
+<div class="dashboard">
+
+    <app-stat-card
+        title="Total"
+        [value]="total">
+    </app-stat-card>
+
+    <app-stat-card
+        title="Pendientes"
+        [value]="pending">
+    </app-stat-card>
+
+    <app-stat-card
+        title="Enviadas"
+        [value]="sent">
+    </app-stat-card>
+
+    <app-stat-card
+        title="Fallidas"
+        [value]="failed">
+    </app-stat-card>
+
+</div>
+
 <form
   [formGroup]="notificationForm"
   (ngSubmit)="onSubmit()">
 
   <div>
 
-    <label>Tipo</label>
+    <label>Tipo: </label>
 
     <select formControlName="type">
 
@@ -24,7 +50,7 @@
 
   <div>
 
-    <label>Destinatario</label>
+    <label>Destinatario: </label>
 
     <input
       type="text"
@@ -36,7 +62,7 @@
 
   <div>
 
-    <label>Asunto</label>
+    <label>Asunto: </label>
 
     <input
       type="text"
@@ -48,7 +74,7 @@
 
   <div>
 
-    <label>Mensaje</label>
+    <label>Mensaje: </label>
 
     <textarea
       rows="5"
@@ -71,6 +97,10 @@
 <hr>
 
 <h2>Notificaciones</h2>
+
+<button (click)="loadNotifications()">
+    Refrescar
+</button>
 
 <table border="1">
 
@@ -97,7 +127,11 @@
 
                 <td>{{ notification.subject }}</td>
 
-                <td>{{ notification.status }}</td>
+                <td>
+                    <app-status-badge
+                        [status]="notification.status">
+                    </app-status-badge>
+                </td>
 
             </tr>
 
