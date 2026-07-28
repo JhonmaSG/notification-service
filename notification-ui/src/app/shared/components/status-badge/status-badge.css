@@ -1,6 +1,10 @@
 .badge{
 
-    display:inline-block;
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:6px;
 
     padding:6px 12px;
 
@@ -38,8 +42,8 @@
 
 .unknown{
 
-    background:#eeeeee;
+    background:#ececec;
 
-    color:#555555;
+    color:#616161;
 
 }

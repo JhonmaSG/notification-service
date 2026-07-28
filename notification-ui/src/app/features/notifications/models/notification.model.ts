@@ -1,7 +1,10 @@
+import { NotificationType } from "./notification-type.type";
+import { NotificationStatus } from "./notification-status.type";
+
 export interface Notification {
     id: string;
 
-    type: string;
+    type: NotificationType;
 
     recipient: string;
 
@@ -9,7 +12,7 @@ export interface Notification {
 
     message: string;
 
-    status?: string;
+    status?: NotificationStatus;
 
     createdAt?: string;
 

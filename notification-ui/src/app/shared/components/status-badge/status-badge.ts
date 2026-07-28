@@ -1,6 +1,14 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
+import { NotificationStatus } from '../../../features/notifications/models/notification-status.type';
+
+interface StatusConfig {
+  label: string;
+  cssClass: string;
+  icon: string;
+}
+
 @Component({
   selector: 'app-status-badge',
   standalone: true,
@@ -9,40 +17,38 @@ import { CommonModule } from '@angular/common';
   styleUrl: './status-badge.css'
 })
 export class StatusBadge {
+
   @Input() 
-  status?: string;
+  status?: NotificationStatus;
 
-  get label(): string {
+  private readonly STATUS_CONFIG: Record<string, StatusConfig> = {
 
-    switch(this.status) {
-      case 'PENDING':
-        return 'Pendiente';
-      
-      case 'SENT':
-        return 'Enviada';
-      
-      case 'FAILED':
-        return 'Fallida';
+    PENDING: {
+      label: 'Pending',
+      cssClass: 'pending',
+      icon: '🟡'
+    },
 
-      default:
-        return 'Sin estado';
+    SENT: {
+      label: 'Sent',
+      cssClass: 'sent',
+      icon: '🟢'
+    },
+
+    FAILED: {
+      label: 'Failed',
+      cssClass: 'failed',
+      icon: '🔴'
     }
-  }
 
-  get cssClass(): string {
+  };
 
-    switch(this.status) {
-      case 'PENDING':
-        return 'Pendiente';
-      
-      case 'SENT':
-        return 'Enviada';
-      
-      case 'FAILED':
-        return 'Fallida';
+  get config(): StatusConfig {
 
-      default:
-        return 'Sin estado';
-    }
+    return this.STATUS_CONFIG[this.status ?? ''] ?? {
+      label: 'Unknown',
+      cssClass: 'unknown',
+      icon: '⚪'
+    };
   }
 }
